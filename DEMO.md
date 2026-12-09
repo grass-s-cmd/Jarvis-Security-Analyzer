@@ -31,3 +31,13 @@ password authentication attempts.
 Future improvements include faster batch processing,
 additional detection formats, and improved validation
 of AI-generated detection rules.
+
+## Demonstration Screenshots
+
+### 1. Command-Line Interface
+
+### 2. Successful Log Analysis
+
+### 3. Generated Sigma Detection Rule
+
+### 4. Passing Unit Tests
