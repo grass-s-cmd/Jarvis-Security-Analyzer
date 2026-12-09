@@ -1,0 +1,19 @@
+
+
+title: SSH Failed Password Authentication Attempt
+id: 8f3a9b2c-1d4e-4f5a-9b8c-7d6e5f4a3b2c
+status: experimental
+description: Detects failed SSH password authentication attempts which may indicate brute-force attacks or unauthorized access attempts.
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        message|contains: 'Failed password'
+    condition: selection
+falsepositives:
+    - Legitimate user authentication failures
+level: medium
+tags:
+    - attack.credential_access
+    - attack.t1110

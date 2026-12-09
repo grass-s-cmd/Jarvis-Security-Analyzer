@@ -1,44 +1,45 @@
 # Jarvis Security Analyzer
 
-An AI-powered security log analysis and detection engineering tool built using Python and Qwen Coder.
+Developed by Ricki George.
+
+## Overview
+Jarvis Security Analyzer is an AI-powered security log analysis
+tool that classifies log entries and generates
+detection rules using Qwen.
 
 ## Features
-
-- Secure API authentication using getpass
-- Structured JSON security classifications
-- Concurrent batch log processing
-- Automated severity scoring
-- CSV and JSON result exports
-- AI-generated Sigma detection rules
+- Automated security log classification
+- Parallel batch processing
+- CSV and JSON output
+- Sigma detection rule generation
 - Prompt injection defenses
-- Offline unit testing
+- Automated unit testing and security scanning
 
-## Security Analysis Results
+## Installation
+pip install -r requirements.txt
 
-The tool successfully analyzed 200 SSH authentication log entries.
+## Configuration
+Set QWEN_BASE_URL and QWEN_API_KEY as environment
+variables. Never commit credentials.
 
-| Classification | Count |
-|---|---:|
-| Benign | 119 |
-| Suspicious | 73 |
-| Malicious | 8 |
-| Total | 200 |
+## Usage
+python logtriage.py --help
 
-## Technologies
+python logtriage.py --input ssh_auth_log.txt --output results.csv --json results.json --rule sigma --rule-out rule.txt
 
-- Python
-- Qwen Coder
-- Jupyter Notebook
-- OpenAI-compatible API
-- Sigma
-- JSON and CSV
+## Verified Results
+- 10 log entries analyzed
+- 9 benign entries
+- 1 suspicious entry
+- Sigma detection rule generated
+- 5 unit tests passed
+- 290 Semgrep rules executed
+- 0 security findings reported
 
-## Security
+## Testing
+python -m pytest -q
 
-API keys are entered securely at runtime and are not stored in source code. Untrusted log entries are processed using hardened prompts to mitigate prompt injection risks.
+semgrep scan --config auto logtriage.py
 
-## Project Purpose
-
-Developed for IS2083 Advanced Scripting at the University of Texas at San Antonio to demonstrate AI-assisted security automation, log analysis, and detection engineering.
-
-This project is intended for educational purposes.
+## License
+MIT License
